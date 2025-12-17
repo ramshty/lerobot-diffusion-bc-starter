@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: rl-100
+Version: 0.1.0
+Summary: RL-100 Phase 0/1 scaffolding using Hugging Face LeRobot Diffusion Policy.
+Requires-Python: >=3.10
+Requires-Dist: torch<2.8,>=2.2
+Requires-Dist: torchvision<0.23,>=0.17
+Requires-Dist: lerobot@ git+https://github.com/huggingface/lerobot.git
+Requires-Dist: tyro>=0.8.14
+Requires-Dist: pyyaml>=6.0
+Provides-Extra: dev
+Requires-Dist: ruff>=0.6.8; extra == "dev"
+Requires-Dist: black>=24.10.0; extra == "dev"
+Requires-Dist: ipython>=8.28.0; extra == "dev"

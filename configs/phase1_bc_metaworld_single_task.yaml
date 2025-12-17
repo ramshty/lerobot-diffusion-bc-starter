@@ -1,0 +1,44 @@
+dataset:
+  repo_id: lerobot/metaworld_mt50
+  streaming: false
+  use_imagenet_stats: true
+
+env:
+  type: metaworld
+  task: push-v3
+  obs_type: pixels_agent_pos
+  render_mode: rgb_array
+
+policy:
+  type: diffusion
+  push_to_hub: false
+  noise_scheduler_type: DDIM
+  num_inference_steps: 16
+  horizon: 16
+  n_action_steps: 8
+  n_obs_steps: 2
+  prediction_type: epsilon
+  device: null
+  use_amp: false
+
+output_dir: outputs/phase1_bc/metaworld_single_task
+job_name: metaworld_single_task_diffusion_bc
+seed: 22
+num_workers: 4
+batch_size: 32
+steps: 40000
+eval_freq: 8000
+log_freq: 200
+save_checkpoint: true
+save_freq: 8000
+tolerance_s: 1.0e-4
+use_policy_training_preset: true
+
+eval:
+  n_episodes: 20
+  batch_size: 10
+  use_async_envs: false
+
+wandb:
+  enable: false
+  project: rl-100

@@ -1,0 +1,10 @@
+torch<2.8,>=2.2
+torchvision<0.23,>=0.17
+lerobot@ git+https://github.com/huggingface/lerobot.git
+tyro>=0.8.14
+pyyaml>=6.0
+
+[dev]
+ruff>=0.6.8
+black>=24.10.0
+ipython>=8.28.0
