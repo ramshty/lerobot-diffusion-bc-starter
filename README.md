@@ -16,8 +16,7 @@ conda activate RL-100
 git clone https://github.com/huggingface/lerobot.git ~/code/lerobot
 cd ~/code/lerobot
 pip install -U uv  # once per env
-uv pip install -e ".[metaworld,pusht]"
-cd /Users/ramyhatimy/Desktop/RL-100
+uv pip install -e .
 ```
 
 3) Install uv in the env (if missing) and install RL-100 deps (editable + dev)
@@ -44,7 +43,7 @@ cd /Users/ramyhatimy/Desktop/RL-100
 # Step 3: install RL-100 deps with pip
 pip install -U pip wheel setuptools
 pip install -r requirements.txt
-pip install -e ".[dev]"
+pip install -e .
 python scripts/00_setup_verify.py
 # Step 5: copy .env.example → .env and set HUGGINGFACE_HUB_TOKEN like above
 ```
