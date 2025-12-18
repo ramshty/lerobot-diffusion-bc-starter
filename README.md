@@ -51,8 +51,8 @@ python scripts/00_setup_verify.py
 
 ## Phase 0: Infra & Data Sanity
 - `python scripts/00_setup_verify.py` — prints Python, torch, device (cuda/mps/cpu), OS, and import checks.
-- `python scripts/00_check_envs.py --metaworld-task push-v3 --steps 10` — runs PushT + MetaWorld resets/steps with random actions, prints obs/action shapes.
-- `python scripts/01_check_datasets.py --metaworld-task push-v3 --max-samples 2 [--use-largest-task]` — runs the dataset sanity script to load `lerobot/pusht` + `lerobot/metaworld_mt50`, print sizes/keys/dtypes, and optionally pick the task with the most episodes via `--use-largest-task`. Make sure `HUGGINGFACE_HUB_TOKEN` is in your env (see .env.example).
+- `python scripts/00_check_envs.py --metaworld-task assembly-v3 --steps 10` — runs PushT + MetaWorld resets/steps with random actions, prints obs/action shapes.
+- `python scripts/01_check_datasets.py --metaworld-task "Bypass a wall and press a button"  --max-samples 2` — wrapper that sources `.env` (HF token) and then runs `scripts/01_check_datasets.py` to load `lerobot/pusht` + `lerobot/metaworld_mt50`, print sizes/keys/dtypes, and demonstrate single-task filtering.
 
 ## Phase 1: Diffusion BC π₀
 - Configs live in `configs/`:
@@ -69,7 +69,7 @@ Run a random baseline or a checkpoint:
 ```bash
 python scripts/02_eval_policy.py --env pusht --episodes 5 --random-policy
 python scripts/02_eval_policy.py --env pusht --checkpoint outputs/phase1_bc/pusht/checkpoints/latest --episodes 10
-python scripts/02_eval_policy.py --env metaworld --task push-v3 --checkpoint <path> --episodes 20
+python scripts/02_eval_policy.py --env metaworld --task assembly-v3 --checkpoint <path> --episodes 20
 ```
 Outputs include average return and success rate.
 
@@ -83,7 +83,7 @@ Outputs include average return and success rate.
 ## Layout
 - `scripts/00_setup_verify.py` — env + deps report.
 - `scripts/00_check_envs.py` — PushT + MetaWorld env smoke tests.
-- `scripts/01_check_datasets.py` — dataset load/print + MetaWorld task filter utility.
+- `scripts/run_check_datasets.sh` / `scripts/01_check_datasets.py` — dataset load/print + MetaWorld task filter utility, with the shell wrapper auto-loading `.env`.
 - `scripts/02_eval_policy.py` — eval harness (random or checkpoint) for PushT/MetaWorld.
 - `scripts/10_train_bc_pusht.sh` — Diffusion BC π₀ on PushT (DDIM, K=16).
 - `scripts/11_train_bc_metaworld_single_task.sh` — Diffusion BC π₀ on a filtered MetaWorld task.
