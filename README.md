@@ -11,7 +11,7 @@ conda create -n RL-100 python=3.10 -y
 conda activate RL-100
 ```
 
-2) Clone LeRobot locally and install it editable via uv (matches the official LeRobot README; ensures data files such as `metaworld_config.json` are present)
+2) Clone LeRobot locally and install it editable via uv (matches the official LeRobot README)
 ```bash
 git clone https://github.com/huggingface/lerobot.git ~/code/lerobot
 cd ~/code/lerobot
