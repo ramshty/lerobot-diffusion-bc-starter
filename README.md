@@ -37,8 +37,7 @@ conda activate RL-100
 # Step 2: install LeRobot from source (same as above)
 git clone https://github.com/huggingface/lerobot.git ~/code/lerobot
 cd ~/code/lerobot
-pip install -e ".[metaworld,pusht]"
-cd /Users/ramyhatimy/Desktop/RL-100
+pip install -e .
 
 # Step 3: install RL-100 deps with pip
 pip install -U pip wheel setuptools
