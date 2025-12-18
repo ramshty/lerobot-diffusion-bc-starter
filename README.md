@@ -44,13 +44,12 @@ pip install -U pip wheel setuptools
 pip install -r requirements.txt
 pip install -e .
 python scripts/00_setup_verify.py
-# Step 5: copy .env.example → .env and set HUGGINGFACE_HUB_TOKEN like above
 ```
 
 ## Phase 0: Infra & Data Sanity
 - `python scripts/00_setup_verify.py` — prints Python, torch, device (cuda/mps/cpu), OS, and import checks.
 - `python scripts/00_check_envs.py --metaworld-task assembly-v3 --steps 10` — runs PushT + MetaWorld resets/steps with random actions, prints obs/action shapes.
-- `python scripts/01_check_datasets.py --metaworld-task "Bypass a wall and press a button"  --max-samples 2` — wrapper that sources `.env` (HF token) and then runs `scripts/01_check_datasets.py` to load `lerobot/pusht` + `lerobot/metaworld_mt50`, print sizes/keys/dtypes, and demonstrate single-task filtering.
+- `python scripts/01_check_datasets.py --metaworld-task push-v3  --max-samples 2` — runs `scripts/01_check_datasets.py` to load `lerobot/pusht` + `lerobot/metaworld_mt50`, print sizes/keys/dtypes, and demonstrate single-task filtering.
 
 ## Phase 1: Diffusion BC π₀
 - Configs live in `configs/`:
